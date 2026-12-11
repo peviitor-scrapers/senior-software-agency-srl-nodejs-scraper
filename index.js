@@ -68,40 +68,40 @@ async function fetchPage() {
 
 function parseJobsFromHTML(html) {
   const jobs = [];
-  const imgRe = /<img[^>]*src="[^"]*\/(job-[^"]+\.jpg)"[^>]*alt="([^"]*)"[^>]*>/gi;
-  const linkRe = /<a[^>]*href="(\/cariere\/[^"]+)"[^>]*>[\s\S]*?Vezi[\s]*detalii[\s\S]*?<\/a>/gi;
-  const deptRe = /Departament:<\/strong>\s*([^<]+)/gi;
-  const locRe = /Locatii:<\/strong>\s*([^<]+)/gi;
-  const tipRe = /Tip:<\/strong>\s*([^<]+)/gi;
+  // The careers page is an Elementor tab widget: one tab title per job
+  // (<span class="e-n-tab-title-text">) and one role="tabpanel" per job holding
+  // Departament / Locatii / Tip and a "Vezi detalii" link. Since Dec 2026 the job
+  // images are lazy-loaded (alt before src, src is a data: URI) and some links are
+  // absolute, so titles come from the tab titles and each field is read from its
+  // own panel (never zipped across the whole page, which can misalign jobs).
+  const decode = (s) => s.replace(/&amp;/g, "&").replace(/&#0?39;|&#8217;/g, "'").replace(/\s+/g, " ").trim();
+  const field = (panel, label) => {
+    const r = new RegExp(label + ":<\\/strong>\\s*([^<]+)", "i").exec(panel);
+    return r ? decode(r[1]) : "";
+  };
 
-  const images = [];
+  const titles = [];
+  const titleRe = /class="e-n-tab-title-text">\s*([^<]+?)\s*<\/span>/gi;
   let m;
-  while ((m = imgRe.exec(html)) !== null) {
-    const alt = m[2].trim();
-    if (alt && !alt.toLowerCase().includes("logo")) images.push(alt);
-  }
+  while ((m = titleRe.exec(html)) !== null) titles.push(decode(m[1]));
 
-  const links = [];
-  while ((m = linkRe.exec(html)) !== null) {
-    links.push(m[1].replace(/\/$/, ''));
-  }
+  const panelStarts = [];
+  const panelRe = /role="tabpanel"/gi;
+  while ((m = panelRe.exec(html)) !== null) panelStarts.push(m.index);
 
-  const depts = [];
-  while ((m = deptRe.exec(html)) !== null) depts.push(m[1].trim());
-  const locs = [];
-  while ((m = locRe.exec(html)) !== null) locs.push(m[1].trim());
-  const tips = [];
-  while ((m = tipRe.exec(html)) !== null) tips.push(m[1].trim());
-
-  const count = Math.min(images.length, links.length, depts.length, locs.length, tips.length);
+  const count = Math.min(titles.length, panelStarts.length);
 
   for (let i = 0; i < count; i++) {
-    const title = images[i];
-    const urlPath = links[i];
+    const end = i + 1 < panelStarts.length ? panelStarts[i + 1] : panelStarts[i] + 20000;
+    const panel = html.slice(panelStarts[i], end);
+    const title = titles[i];
+    const linkM = /href="((?:https?:\/\/(?:www\.)?seniorsoftware\.ro)?\/cariere\/[^"#?]+)"/i.exec(panel);
+    if (!title || !linkM) continue;
+    const urlPath = linkM[1].replace(/\/$/, '');
     const url = urlPath.startsWith("http") ? urlPath : `https://seniorsoftware.ro${urlPath}`;
-    const locText = locs[i];
-    const department = depts[i];
-    const type = tips[i];
+    const locText = field(panel, "Locatii");
+    const department = field(panel, "Departament");
+    const type = field(panel, "Tip");
 
     const location = [];
     if (locText.toLowerCase().includes("bucuresti") || locText.toLowerCase().includes("bucureşti")) {

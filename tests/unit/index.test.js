@@ -2,19 +2,27 @@ import { jest } from '@jest/globals';
 
 const HTML_FIXTURE = `<!DOCTYPE html>
 <html><body>
-<div class="elementor-element e-con-full">
-  <img src="https://cdn.net/job-consultant-implementare-xrp.jpg" alt="Consultant Implementare XRP">
+<div class="e-n-tabs-heading" role="tablist">
+  <button class="e-n-tab-title" data-tab-index="1" role="tab"><span class="e-n-tab-title-text">
+    Consultant Implementare XRP   </span></button>
+  <button class="e-n-tab-title" data-tab-index="2" role="tab"><span class="e-n-tab-title-text">
+    Account Manager   </span></button>
+</div>
+<div class="e-n-tabs-content">
+<div id="e-n-tab-content-1" role="tabpanel" data-tab-index="1" class="e-con-full">
+  <img decoding="async" alt="Job Consultant Implementare XRP" src="data:image/svg+xml,%3Csvg%3E%3C/svg%3E" data-lazy-src="https://cdn.net/job-consultant-implementare-xrp.jpg">
   <div class="elementor-widget-text-editor">
-    <p><strong>Departament:</strong> Implementare & Suport<br><strong>Locatii:</strong> Bucuresti <br><strong>Tip:</strong> Full-time</p>
+    <p><strong>Departament:</strong> Implementare &amp; Suport<br><strong>Locatii:</strong> Bucuresti <br><strong>Tip:</strong> Full-time</p>
   </div>
   <a href="/cariere/consultant-implementare-xrp-senior/" class="elementor-button"><span class="elementor-button-text">Vezi detalii</span></a>
 </div>
-<div class="elementor-element e-con-full">
-  <img src="https://cdn.net/job-sales-account-manager_1.jpg" alt="Account Manager">
+<div id="e-n-tab-content-2" role="tabpanel" data-tab-index="2" class="e-con-full">
+  <img decoding="async" alt="Job Account Manager" src="data:image/svg+xml,%3Csvg%3E%3C/svg%3E" data-lazy-src="https://cdn.net/job-sales-account-manager_1.jpg">
   <div class="elementor-widget-text-editor">
     <p><strong>Departament:</strong> Vanzari<br><strong>Locatii:</strong> Cluj <br><strong>Tip:</strong> Full-time</p>
   </div>
-  <a href="/cariere/account-manager/" class="elementor-button"><span class="elementor-button-text">Vezi detalii</span></a>
+  <a href="https://seniorsoftware.ro/cariere/account-manager/" class="elementor-button"><span class="elementor-button-text">Vezi detalii</span></a>
+</div>
 </div>
 </body></html>`;
 
@@ -34,7 +42,7 @@ describe('index.js Component Tests', () => {
       expect(jobs.length).toBe(2);
     });
 
-    it('should extract job titles from image alt text', () => {
+    it('should extract job titles from the tab titles', () => {
       const jobs = index.parseJobsFromHTML(HTML_FIXTURE);
       expect(jobs[0].title).toContain('Consultant Implementare');
       expect(jobs[1].title).toContain('Account');
