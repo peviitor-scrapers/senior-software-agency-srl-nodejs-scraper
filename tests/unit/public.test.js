@@ -1,4 +1,4 @@
-import { jest } from '@jest/globals';
+import { githubRepoApi } from '../helpers/githubApi.js';
 
 describe('Repository Visibility', () => {
   const REPO = process.env.GITHUB_REPOSITORY || 'peviitor-scrapers/senior-software-agency-srl-nodejs-scraper';
@@ -9,11 +9,8 @@ describe('Repository Visibility', () => {
       return;
     }
 
-    const { default: fetch } = await import('node-fetch');
-    const res = await fetch(`https://api.github.com/repos/${REPO}`, {
-      headers: { 'User-Agent': 'job_seeker_ro_spider', 'Accept': 'application/vnd.github.v3+json' }
-    });
-    const data = await res.json();
+    const data = await githubRepoApi(REPO);
+    if (!data) return; // rate-limited anonymous call, see tests/helpers/githubApi.js
     expect(data.visibility).toBe('public');
   });
 });

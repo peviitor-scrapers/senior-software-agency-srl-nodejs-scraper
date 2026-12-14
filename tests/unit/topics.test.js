@@ -1,6 +1,7 @@
-import { jest } from '@jest/globals';
+import { githubRepoApi } from '../helpers/githubApi.js';
 
 const REQUIRED_TOPICS = ['job-seeker-ro-spider', 'peviitor-ro'];
+const ACCEPT = 'application/vnd.github.mercy-preview+json';
 
 describe('Repository Topics', () => {
   const REPO = process.env.GITHUB_REPOSITORY || 'peviitor-scrapers/senior-software-agency-srl-nodejs-scraper';
@@ -11,14 +12,8 @@ describe('Repository Topics', () => {
       return;
     }
 
-    const { default: fetch } = await import('node-fetch');
-    const res = await fetch(`https://api.github.com/repos/${REPO}/topics`, {
-      headers: {
-        'User-Agent': 'job_seeker_ro_spider',
-        'Accept': 'application/vnd.github.mercy-preview+json'
-      }
-    });
-    const data = await res.json();
+    const data = await githubRepoApi(REPO, '/topics', { accept: ACCEPT });
+    if (!data) return; // rate-limited anonymous call, see tests/helpers/githubApi.js
     const topics = data.names || [];
 
     for (const topic of REQUIRED_TOPICS) {
@@ -32,14 +27,8 @@ describe('Repository Topics', () => {
       return;
     }
 
-    const { default: fetch } = await import('node-fetch');
-    const res = await fetch(`https://api.github.com/repos/${REPO}/topics`, {
-      headers: {
-        'User-Agent': 'job_seeker_ro_spider',
-        'Accept': 'application/vnd.github.mercy-preview+json'
-      }
-    });
-    const data = await res.json();
+    const data = await githubRepoApi(REPO, '/topics', { accept: ACCEPT });
+    if (!data) return;
     const topics = data.names || [];
     expect(topics.length).toBe(2);
   });
