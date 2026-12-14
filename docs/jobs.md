@@ -14,7 +14,7 @@
 
 ## Current Job Listings (8)
 
-_Generated: 2026-12-14T18:22:24.418Z_
+_Generated: 2026-12-14T23:50:46.759Z_
 
 ### Laravel Web Developer
 
