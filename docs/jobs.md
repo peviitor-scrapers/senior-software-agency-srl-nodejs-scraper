@@ -10,11 +10,11 @@
 | Location | MUNICIPIUL BUCUREŞTI, SECTOR 5, BLD. TUDOR VLADIMIRESCU, NR.45, ETAJ 1-2, NUMARUL CADASTRAL 200670-C1 |
 | Website | [https://seniorsoftware.ro](https://seniorsoftware.ro) |
 | Careers | [https://seniorsoftware.ro/cariere/](https://seniorsoftware.ro/cariere/) |
-| Last Scraped | 2026-12-19 |
+| Last Scraped | 2026-12-20 |
 
 ## Current Job Listings (8)
 
-_Generated: 2026-12-19T11:13:04.862Z_
+_Generated: 2026-12-20T11:21:14.170Z_
 
 ### Laravel Web Developer
 
